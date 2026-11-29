@@ -1,7 +1,11 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://52khghx7fe34"]
 
-[ext_resource type="Script" path="res://Scripts/Main.gd" id="1_main"]
-[ext_resource type="Script" path="res://Scripts/FireManager.gd" id="2_fire"]
+[ext_resource type="Script" uid="uid://cf7keuc2i73qp" path="res://Scripts/Main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://c3i2c2nmbsij1" path="res://Scripts/FireManager.gd" id="2_fire"]
+[ext_resource type="PackedScene" uid="uid://deyfwxqin38qv" path="res://Scenes/jugador.tscn" id="3_8gbba"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xadyu"]
+size = Vector3(1, 0.001, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 size = Vector2(16, 16)
@@ -17,43 +21,47 @@ height = 1.5
 [sub_resource type="StandardMaterial3D" id="Material_wood"]
 albedo_color = Color(0.22, 0.12, 0.06, 1)
 
-[node name="Hogueras" type="Node3D"]
+[node name="escena1" type="Node3D" unique_id=1564519909]
 script = ExtResource("1_main")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 3.4, 7.5)
+[node name="suelo" type="MeshInstance3D" parent="." unique_id=1446960550]
+transform = Transform3D(100, 0, 0, 0, 0.5, 0, 0, 0, 100, 3.223, -0.5, 1.18)
+mesh = SubResource("BoxMesh_xadyu")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1855377370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 7.5)
 current = true
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-55, -25, 0)
-light_energy = 1.4
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=102977443]
+transform = Transform3D(0.47101182, -0.72259605, 0.5059672, 0, 0.57357645, 0.81915206, -0.88212687, -0.3858303, 0.2701613, 0, 10, 0)
+light_energy = 5.202
 
-[node name="Ground" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.05, 0)
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1590010560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 mesh = SubResource("PlaneMesh_ground")
 surface_material_override/0 = SubResource("Material_ground")
 
-[node name="FireManager" type="Node3D" parent="."]
+[node name="FireManager" type="Node3D" parent="." unique_id=1274049573]
 script = ExtResource("2_fire")
 
-[node name="FireManager2" type="Node3D" parent="."]
-position = Vector3(2.5, 0, 0)
+[node name="Log1" type="MeshInstance3D" parent="FireManager" unique_id=562449855]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("CylinderMesh_log")
+surface_material_override/0 = SubResource("Material_wood")
+
+[node name="Log2" type="MeshInstance3D" parent="FireManager" unique_id=1063543673]
+transform = Transform3D(-2.1855692e-08, -0.49999997, 0.86602545, 1, -4.371139e-08, 0, 3.7855173e-08, 0.86602545, 0.49999997, 0, 0.12, 0)
+mesh = SubResource("CylinderMesh_log")
+surface_material_override/0 = SubResource("Material_wood")
+
+[node name="Log3" type="MeshInstance3D" parent="FireManager" unique_id=833262165]
+transform = Transform3D(2.1855696e-08, 0.50000006, 0.8660254, 1, -4.371139e-08, 0, 3.7855173e-08, 0.8660254, -0.50000006, 0, 0.12, 0)
+mesh = SubResource("CylinderMesh_log")
+surface_material_override/0 = SubResource("Material_wood")
+
+[node name="FireManager2" type="Node3D" parent="." unique_id=646972355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0)
 script = ExtResource("2_fire")
 
-[node name="Log1" type="MeshInstance3D" parent="FireManager"]
-position = Vector3(0, 0.12, 0)
-rotation_degrees = Vector3(0, 0, 90)
-mesh = SubResource("CylinderMesh_log")
-surface_material_override/0 = SubResource("Material_wood")
-
-[node name="Log2" type="MeshInstance3D" parent="FireManager"]
-position = Vector3(0, 0.12, 0)
-rotation_degrees = Vector3(0, 60, 90)
-mesh = SubResource("CylinderMesh_log")
-surface_material_override/0 = SubResource("Material_wood")
-
-[node name="Log3" type="MeshInstance3D" parent="FireManager"]
-position = Vector3(0, 0.12, 0)
-rotation_degrees = Vector3(0, 120, 90)
-mesh = SubResource("CylinderMesh_log")
-surface_material_override/0 = SubResource("Material_wood")
+[node name="Jugador" parent="." unique_id=1722981043 instance=ExtResource("3_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, 0)
